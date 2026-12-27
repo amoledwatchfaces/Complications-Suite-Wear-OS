@@ -1,10 +1,16 @@
 package com.weartools.weekdayutccomp.presentation
 
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.widget.Toast
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddLocation
 import androidx.compose.material.icons.filled.LocationCity
@@ -21,8 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -30,7 +38,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.concurrent.futures.await
+import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumnState
@@ -39,17 +51,25 @@ import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.foundation.rotary.rotaryScrollable
 import androidx.wear.compose.material3.AppCard
 import androidx.wear.compose.material3.CheckboxButton
+import androidx.wear.compose.material3.ConfirmationDialogDefaults
+import androidx.wear.compose.material3.FailureConfirmationDialog
+import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListSubHeader
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.OpenOnPhoneDialog
+import androidx.wear.compose.material3.OpenOnPhoneDialogDefaults
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.SwitchButton
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TitleCard
+import androidx.wear.compose.material3.confirmationDialogCurvedText
 import androidx.wear.compose.material3.lazy.TransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
+import androidx.wear.compose.material3.openOnPhoneDialogCurvedText
+import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberPermissionState
 import com.weartools.weekdayutccomp.BuildConfig
@@ -88,6 +108,8 @@ fun MainScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val coroutineScope = rememberCoroutineScope()
+    var showOpenOnPhoneDialog by remember { mutableStateOf(false) }
+    var showOpenOnPhoneFailure by remember { mutableStateOf(false) }
 
     //AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(preferences.value.locale))
 
@@ -595,6 +617,52 @@ fun MainScreen(
                 )
             }
             item {
+                FilledTonalButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                    onClick = {
+                        coroutineScope.launch {
+                            val referrer = Uri.encode("utm_source=wear_utility&utm_medium=cross_sell&utm_campaign=complications_suite")
+                            val intent = Intent(Intent.ACTION_VIEW)
+                                .addCategory(Intent.CATEGORY_BROWSABLE)
+                                .setData("https://play.google.com/store/apps/details?id=com.amoledwatchfaces.catalog&referrer=$referrer".toUri())
+                            try {
+                                RemoteActivityHelper(context).startRemoteActivity(targetIntent = intent, targetNodeId = null).await()
+                                showOpenOnPhoneDialog = true
+                            } catch (_: Throwable) {
+                                showOpenOnPhoneFailure = true
+                            }
+                        }
+                    },
+                    icon = {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_catalog_app),
+                            contentDescription = stringResource(id = R.string.catalog_app_title),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = stringResource(id = R.string.catalog_app_title),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    secondaryLabel = {
+                        Text(
+                            text = stringResource(id = R.string.catalog_app_subtitle),
+                            maxLines = 1,
+                            modifier = Modifier.basicMarquee()
+                        )
+                    }
+                )
+            }
+            item {
                 ListSubHeader(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -745,6 +813,22 @@ fun MainScreen(
             viewModel = viewModel,
             permissionStateNotifications = permissionStateNotifications
         )
-        }
+    }
+
+    val openOnPhoneText = stringResource(id = R.string.open_on_phone)
+    val openOnPhoneStyle = OpenOnPhoneDialogDefaults.curvedTextStyle
+    OpenOnPhoneDialog(
+        visible = showOpenOnPhoneDialog,
+        onDismissRequest = { showOpenOnPhoneDialog = false },
+        curvedText = { openOnPhoneDialogCurvedText(text = openOnPhoneText, style = openOnPhoneStyle) }
+    )
+
+    val openOnPhoneFailedText = stringResource(id = R.string.open_on_phone_failed)
+    val failureStyle = ConfirmationDialogDefaults.curvedTextStyle
+    FailureConfirmationDialog(
+        visible = showOpenOnPhoneFailure,
+        onDismissRequest = { showOpenOnPhoneFailure = false },
+        curvedText = { confirmationDialogCurvedText(text = openOnPhoneFailedText, style = failureStyle) }
+    )
     }
 

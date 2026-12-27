@@ -257,4 +257,8 @@
     <string name="locations">Standorte</string>
 
     <string name="dynamic_color">Dynamische Farben</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ Zifferblätter</string>
+    <string name="open_on_phone">Auf Smartphone öffnen</string>
+    <string name="open_on_phone_failed">Smartphone nicht verbunden</string>
 </resources>

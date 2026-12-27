@@ -249,4 +249,8 @@
     <string name="locations">Miesta</string>
 
     <string name="dynamic_color">Dynamické farby</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ ciferníkov</string>
+    <string name="open_on_phone">Otvoriť v telefóne</string>
+    <string name="open_on_phone_failed">Telefón nie je pripojený</string>
 </resources>

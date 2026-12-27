@@ -262,4 +262,8 @@
     <string name="locations">Locations</string>
 
     <string name="dynamic_color">Dynamic Colors</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ watch faces</string>
+    <string name="open_on_phone">Open on phone</string>
+    <string name="open_on_phone_failed">Phone not connected</string>
 </resources>

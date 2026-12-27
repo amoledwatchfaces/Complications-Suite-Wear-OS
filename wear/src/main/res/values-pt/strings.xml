@@ -256,4 +256,8 @@
     <string name="locations">Localizações</string>
 
     <string name="dynamic_color">Cores dinâmicas</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ mostradores</string>
+    <string name="open_on_phone">Abrir no telefone</string>
+    <string name="open_on_phone_failed">Telefone não conectado</string>
 </resources>

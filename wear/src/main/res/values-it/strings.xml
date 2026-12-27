@@ -255,4 +255,8 @@
     <string name="locations">Posizioni</string>
 
     <string name="dynamic_color">Colori dinamici</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ quadranti</string>
+    <string name="open_on_phone">Apri sul telefono</string>
+    <string name="open_on_phone_failed">Telefono non connesso</string>
 </resources>

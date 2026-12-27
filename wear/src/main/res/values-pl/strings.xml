@@ -259,4 +259,8 @@
     <string name="locations">Lokalizacje</string>
 
     <string name="dynamic_color">Dynamiczne kolory</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ tarcz</string>
+    <string name="open_on_phone">Otwórz na telefonie</string>
+    <string name="open_on_phone_failed">Telefon niepołączony</string>
 </resources>

@@ -260,4 +260,8 @@
     <string name="locations">Lieux</string>
 
     <string name="dynamic_color">Couleurs dynamiques</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ cadrans</string>
+    <string name="open_on_phone">Ouvrir sur le téléphone</string>
+    <string name="open_on_phone_failed">Téléphone non connecté</string>
 </resources>

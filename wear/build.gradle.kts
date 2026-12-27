@@ -21,14 +21,18 @@ kotlin {
 
 android {
     namespace = "com.weartools.weekdayutccomp"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.weartools.weekdayutccomp"
         minSdk = 27
-        targetSdk = 36
-        versionCode = 10000413
-        versionName = "4.1.3"
+        targetSdk = 37
+        versionCode = 10000414
+        versionName = "4.1.4"
 
         versionNameSuffix = "-wear"
         versionCode = 20000 + (versionCode ?: 0)
@@ -113,12 +117,14 @@ android {
 }
 
 dependencies {
-    val composeBom = platform ("androidx.compose:compose-bom:2025.08.00")
+    val composeBom = platform ("androidx.compose:compose-bom:2026.12.00")
 
     // Wear OS
     implementation ("com.google.android.gms:play-services-wearable:20.0.1")
     implementation ("androidx.wear.watchface:watchface-complications-data-source-ktx:1.3.0")
     implementation ("androidx.wear:wear:1.4.0")
+    implementation ("androidx.wear:wear-remote-interactions:1.2.0")
+    implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
 
     // General compose dependencies
     implementation (composeBom)
@@ -129,17 +135,17 @@ dependencies {
 
     // Compose for Wear OS dependencies
     implementation ("androidx.core:core-ktx:1.19.1")
-    implementation ("androidx.wear.compose:compose-material3:1.7.1")
-    implementation ("androidx.wear.compose:compose-navigation:1.7.1")
+    implementation ("androidx.wear.compose:compose-material3:1.7.2")
+    implementation ("androidx.wear.compose:compose-navigation:1.7.2")
 
     // Mobile
-    implementation("androidx.compose.material3:material3:1.4.0")
+    implementation("androidx.compose.material3:material3:1.5.0")
 
     // Foundation is additive, so you can use the mobile version in your Wear OS app.
-    implementation ("androidx.wear.compose:compose-foundation:1.7.1")
+    implementation ("androidx.wear.compose:compose-foundation:1.7.2")
 
     // Wear OS preview annotations
-    implementation ("androidx.wear.compose:compose-ui-tooling:1.7.1")
+    implementation ("androidx.wear.compose:compose-ui-tooling:1.7.2")
 
     // Permissions
     implementation ("com.google.accompanist:accompanist-permissions:0.37.3")
@@ -175,8 +181,8 @@ dependencies {
 
     // Hilt
     implementation ("androidx.hilt:hilt-navigation-compose:1.4.0")
-    implementation ("com.google.dagger:hilt-android:2.60.1")
-    ksp ("com.google.dagger:hilt-compiler:2.60.1")
+    implementation ("com.google.dagger:hilt-android:2.61")
+    ksp ("com.google.dagger:hilt-compiler:2.61")
 
     // Google Places
     implementation ("com.google.android.libraries.places:places:6.0.2") // 4.2.0 and later causing some issues, use 4.1.0!

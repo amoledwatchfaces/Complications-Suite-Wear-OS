@@ -248,4 +248,8 @@
     <string name="locations">Ubicaciones</string>
 
     <string name="dynamic_color">Colores dinámicos</string>
+    <string name="catalog_app_title">Watch Face Catalog</string>
+    <string name="catalog_app_subtitle">210+ esferas</string>
+    <string name="open_on_phone">Abrir en el teléfono</string>
+    <string name="open_on_phone_failed">Teléfono no conectado</string>
 </resources>
