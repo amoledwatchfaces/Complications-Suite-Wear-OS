@@ -31,8 +31,8 @@ android {
         applicationId = "com.weartools.weekdayutccomp"
         minSdk = 27
         targetSdk = 37
-        versionCode = 10000415
-        versionName = "4.1.5"
+        versionCode = 10000416
+        versionName = "4.1.6"
 
         versionNameSuffix = "-wear"
         versionCode = 20000 + (versionCode ?: 0)
