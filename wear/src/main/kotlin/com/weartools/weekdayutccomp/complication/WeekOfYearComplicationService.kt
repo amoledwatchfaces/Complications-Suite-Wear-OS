@@ -29,7 +29,6 @@ import com.weartools.weekdayutccomp.R
 import com.weartools.weekdayutccomp.R.drawable
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDate
-import java.time.Year
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
 import java.time.format.SignStyle
@@ -94,7 +93,7 @@ class WeekOfYearComplicationService : SuspendingComplicationDataSourceService() 
 
         val week = fmt.format(date).toInt()
 
-        val maxWeek = if (Year.isLeap(date.year.toLong())) 53F else 52F
+        val maxWeek = date.range(weekFields.weekOfWeekBasedYear()).maximum.toFloat().coerceAtLeast(1f)
 
         return when (request.complicationType) {
 
@@ -116,9 +115,9 @@ class WeekOfYearComplicationService : SuspendingComplicationDataSourceService() 
             }
             ComplicationType.RANGED_VALUE -> {
                 RangedValueComplicationData.Builder(
-                    value = week.toFloat(),
+                    value = week.toFloat().coerceIn(1f, maxWeek),
                     min = 1f,
-                    max =  maxWeek,
+                    max = maxWeek,
                     contentDescription = PlainComplicationText.Builder(text = getString(R.string.woy_complication_description)).build())
                     .setMonochromaticImage(MonochromaticImage.Builder(image = createWithResource(this, drawable.ic_week)).build())
                     .setText(TimeFormatComplicationText.Builder(format = "'${getString(R.string.woy_complication_text_short)}:'w").build())

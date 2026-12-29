@@ -128,10 +128,14 @@ class BitcoinPriceComplicationService : SuspendingComplicationDataSourceService(
                     .build()
             }
             ComplicationType.RANGED_VALUE -> {
+                val minPrice = minOf(lowPrice, highPrice).let { if (it.isFinite()) it else 0f }
+                val maxPrice = maxOf(lowPrice, highPrice).let { if (it.isFinite()) it else minPrice }
+                val rawValue = if (bitcoinPrice == null) minPrice else price
+                val safeValue = if (rawValue.isFinite()) rawValue.coerceIn(minPrice, maxPrice) else minPrice
                 RangedValueComplicationData.Builder(
-                    value = if (bitcoinPrice == null) lowPrice else price,
-                    min = lowPrice,
-                    max =  highPrice,
+                    value = safeValue,
+                    min = minPrice,
+                    max = maxPrice,
                     contentDescription = PlainComplicationText.Builder(text = "BTC").build())
                     .setText(PlainComplicationText.Builder(text = priceString).build())
                     .setMonochromaticImage(MonochromaticImage.Builder(createWithResource(this, drawable.ic_btc)).build())

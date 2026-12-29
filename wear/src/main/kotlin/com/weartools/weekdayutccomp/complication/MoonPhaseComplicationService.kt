@@ -212,10 +212,11 @@ class MoonPhaseComplicationService : SuspendingComplicationDataSourceService() {
                 .build()
         }
         ComplicationType.RANGED_VALUE -> {
+            val safePhase = if (phase.isFinite()) phase.coerceIn(-180.0f, 180.0f) else 0f
             RangedValueComplicationData.Builder(
-                value = phase,
+                value = safePhase,
                 min = -180.0f,
-                max =  180.0f,
+                max = 180.0f,
                 contentDescription = PlainComplicationText.Builder(text = "Visibility").build())
                 .setText(PlainComplicationText.Builder(text = "${phase.toInt()}°").build())
                 .setMonochromaticImage(

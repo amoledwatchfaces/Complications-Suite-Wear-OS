@@ -129,10 +129,11 @@ class WaterComplicationService : SuspendingComplicationDataSourceService() {
                 .build()
         }
         ComplicationType.RANGED_VALUE -> {
+            val maxGoal = waterIntakeGoal.coerceAtLeast(0f)
             RangedValueComplicationData.Builder(
-                value = if (waterIntake <= waterIntakeGoal) waterIntake.toFloat() else waterIntakeGoal,
+                value = waterIntake.toFloat().coerceIn(0f, maxGoal),
                 min = 0f,
-                max = waterIntakeGoal,
+                max = maxGoal,
                 contentDescription = PlainComplicationText
                     .Builder(text = "${getString(R.string.water_comp_name)}: $waterIntake").build())
                 .setText(PlainComplicationText.Builder(text = "$waterIntake").build())

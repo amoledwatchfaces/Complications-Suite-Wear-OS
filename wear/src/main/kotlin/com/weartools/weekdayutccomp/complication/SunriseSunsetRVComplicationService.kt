@@ -122,13 +122,14 @@ class SunriseSunsetRVComplicationService : SuspendingComplicationDataSourceServi
                 val startMillis = (changeTime2 - 86400000)
                 // Range is difference between start time and 1st upcoming change time in minutes
                 val rangeMinutes = (changeTime - startMillis) / 60000f
+                val safeMax = rangeMinutes.coerceAtLeast(1f)
                 // Time left is difference between current time and start time in minutes
                 val timeLeftMinutes = (currentMillis - startMillis) / 60000f
 
                 return RangedValueComplicationData.Builder(
-                    value = (rangeMinutes-timeLeftMinutes).coerceIn(0f, rangeMinutes),
+                    value = (rangeMinutes - timeLeftMinutes).coerceIn(0f, safeMax),
                     min = 0f,
-                    max = rangeMinutes,
+                    max = safeMax,
                     contentDescription = PlainComplicationText.Builder(text = getString(R.string.sunrise_sunset_countdown_comp_name)).build())
                     .setText(TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.valueOf(timeDiffStyle), CountDownTimeReference(timeInstance)).build())
                     .setMonochromaticImage(MonochromaticImage.Builder(createWithResource(this,icon)).build())

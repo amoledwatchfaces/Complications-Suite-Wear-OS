@@ -73,8 +73,9 @@ class DayOfYearComplicationService : SuspendingComplicationDataSourceService() {
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
 
-        val dayOfYear = LocalDate.now().dayOfYear.toFloat()
-        val dayscount = LocalDate.now().lengthOfYear()
+        val today = LocalDate.now()
+        val dayOfYear = today.dayOfYear.toFloat()
+        val dayscount = today.lengthOfYear().toFloat()
 
         return when (request.complicationType) {
 
@@ -98,9 +99,9 @@ class DayOfYearComplicationService : SuspendingComplicationDataSourceService() {
             }
             ComplicationType.RANGED_VALUE -> {
                 RangedValueComplicationData.Builder(
-                    value = dayOfYear,
+                    value = dayOfYear.coerceIn(1f, dayscount),
                     min = 1f,
-                    max = dayscount.toFloat(),
+                    max = dayscount,
                     contentDescription = PlainComplicationText.Builder(text = getString(R.string.doy_comp_name)).build())
                     .setMonochromaticImage(MonochromaticImage.Builder(image = createWithResource(this, drawable.ic_day)).build())
                     .setText(TimeFormatComplicationText.Builder(format = "D").build())

@@ -190,7 +190,7 @@ class TimerComplicationService : SuspendingComplicationDataSourceService() {
         val startMillis = preferences.first().startTime
         val targetMillis = preferences.first().timePicked
         val currentTime = System.currentTimeMillis()
-        val timeRange = (targetMillis - startMillis) / 1000
+        val timeRange = ((targetMillis - startMillis) / 1000).coerceAtLeast(1L)
         val timePassed = (currentTime - startMillis) / 1000
         val timeLeft = (timeRange - timePassed)
 
