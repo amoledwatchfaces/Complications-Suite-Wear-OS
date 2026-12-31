@@ -42,7 +42,7 @@ android {
             enableSplit = false // TO HAVE ALL LANGUAGES AVAILABLE
         }
         androidResources { // <-- Add this block
-            localeFilters.addAll(listOf("en","cs","de","el","es","fr","it","pl","pt","ro","ru","sk","sv","tr","uk","zh"))
+            localeFilters.addAll(listOf("en","cs","de","el","es","fr","it","pl","pt","ro","ru","sk","sv","tr","uk","zh","zh-rTW"))
         }
     }
 
@@ -159,7 +159,11 @@ dependencies {
     // Moon Phase Helper
     implementation ("org.shredzone.commons:commons-suncalc:3.11")
 
+    // Chinese Lunar Calendar Helper
+    implementation ("cn.6tail:tyme4j:1.5.6")
+
     // Testing
+    testImplementation ("junit:junit:4.13.2")
     androidTestImplementation ("androidx.compose.ui:ui-test-junit4:1.12.1")
     debugImplementation ("androidx.compose.ui:ui-tooling:1.12.1")
     debugImplementation ("androidx.compose.ui:ui-test-manifest:1.12.1")

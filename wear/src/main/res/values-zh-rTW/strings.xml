@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lunar Date -->
+    <string name="date_comp_lunar_name">農曆</string>
+    <string name="lunar_detail_next_term">下一節氣</string>
+    <string name="lunar_detail_next_festival">下一節慶</string>
+    <string name="lunar_detail_days_until">%d 天</string>
+</resources>
