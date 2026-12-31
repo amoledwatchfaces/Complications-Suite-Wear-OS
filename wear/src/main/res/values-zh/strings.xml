@@ -37,6 +37,12 @@
     <string name="date_comp_jalali_name">日期 Jalali</string>
     <string name="date_comp_hijri_name">日期 Hijri</string>
 
+    <!-- Lunar Date -->
+    <string name="date_comp_lunar_name">农历</string>
+    <string name="lunar_detail_next_term">下一节气</string>
+    <string name="lunar_detail_next_festival">下一节庆</string>
+    <string name="lunar_detail_days_until">%d 天</string>
+
     <!-- Day of Year Complication Preferences -->
     <string name="doy_comp_name">一年中的第几天</string>
     <string name="doy_short_title">日</string>

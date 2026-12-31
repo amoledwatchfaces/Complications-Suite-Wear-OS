@@ -10,6 +10,7 @@ import androidx.wear.watchface.complications.datasource.ComplicationDataSourceSe
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
 import androidx.work.*
 import com.weartools.weekdayutccomp.complication.DynamicCalendarIconComplicationService
+import com.weartools.weekdayutccomp.complication.LunarDateComplicationService
 import com.weartools.weekdayutccomp.complication.MoonPhaseComplicationService
 import com.weartools.weekdayutccomp.complication.MoonriseMoonsetComplicationService
 import com.weartools.weekdayutccomp.complication.SunriseSunsetComplicationService
@@ -56,6 +57,7 @@ class ComplicationWorker(private val appContext: Context, workerParams: WorkerPa
         updateComplication(appContext, MoonriseMoonsetComplicationService::class.java)
         updateComplication(appContext, TimeZoneComplicationService::class.java)
         updateComplication(appContext, DynamicCalendarIconComplicationService::class.java)
+        updateComplication(appContext, LunarDateComplicationService::class.java)
         return Result.success()
     }
 }
