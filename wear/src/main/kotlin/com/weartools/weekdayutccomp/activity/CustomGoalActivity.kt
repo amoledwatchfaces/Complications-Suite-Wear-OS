@@ -15,6 +15,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.icu.text.DecimalFormat
 import android.os.Bundle
+import androidx.annotation.DrawableRes
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.focusable
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -239,7 +241,11 @@ fun CustomGoalScreen(
                 }
                 Column(modifier = Modifier.weight(0.15f)) {
                     Icon(
-                        imageVector = ImageUtil.createImageVector(preferences.value.customGoalIconId)?:Icons.Default.Flag,
+                        modifier = Modifier.size(24.dp),
+                        painter = ImageUtil.rememberIconPainter(
+                            iconId = preferences.value.customGoalIconId,
+                            fallback = Icons.Default.Flag
+                        ),
                         contentDescription = "Remove",
                         tint = MaterialTheme.colorScheme.primary)
                 }
@@ -355,7 +361,11 @@ fun GoalSettings(
                         colors = ButtonDefaults.filledTonalButtonColors(),
                         icon = {
                             Icon(
-                                imageVector = ImageUtil.createImageVector(preferences.value.customGoalIconId)?:Icons.Default.Flag,
+                                modifier = Modifier.size(24.dp),
+                        painter = ImageUtil.rememberIconPainter(
+                            iconId = preferences.value.customGoalIconId,
+                            fallback = Icons.Default.Flag
+                        ),
                                 contentDescription = "Remove"
                             ) },
                         label = {
@@ -527,7 +537,7 @@ fun IconsDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             for (icon in rowIcons) {
-                                val painter = rememberVectorPainter(image = icon.image!!)
+                                val painter = ImageUtil.rememberIconPainter(icon)
                                 IconItem(
                                     icon = icon,
                                     onClick = {
@@ -558,7 +568,8 @@ enum class EditType {
 data class Icon(
     var id: String = "",
     var name: String = "",
-    var image: ImageVector? = null
+    var image: ImageVector? = null,
+    @DrawableRes var drawableResId: Int? = null
 )
 fun Painter.toImageBitmap(
     density: Density,

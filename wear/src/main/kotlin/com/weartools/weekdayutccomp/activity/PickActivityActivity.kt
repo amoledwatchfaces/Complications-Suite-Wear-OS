@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
@@ -162,7 +163,11 @@ fun PickActivityScreen(
                         colors = ButtonDefaults.filledTonalButtonColors(),
                         icon = {
                             Icon(
-                                imageVector = ImageUtil.createImageVector(preferences.value.activityIconId)?: Icons.AutoMirrored.Filled.OpenInNew,
+                                modifier = Modifier.size(24.dp),
+                                painter = ImageUtil.rememberIconPainter(
+                                    iconId = preferences.value.activityIconId,
+                                    fallback = Icons.AutoMirrored.Filled.OpenInNew
+                                ),
                                 contentDescription = "Remove"
                             ) },
                         label = {
@@ -317,7 +322,7 @@ fun IconsDialog2(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             for (icon in rowIcons) {
-                                val painter = rememberVectorPainter(image = icon.image!!)
+                                val painter = ImageUtil.rememberIconPainter(icon)
                                 IconItem(
                                     icon = icon,
                                     onClick = {
