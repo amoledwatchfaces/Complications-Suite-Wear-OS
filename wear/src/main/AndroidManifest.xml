@@ -503,7 +503,7 @@
         <service android:name=".complication.LunarDateComplicationService"
             android:enabled="true"
             android:exported="true"
-            android:icon="@drawable/ic_date"
+            android:icon="@drawable/ic_lunar_calendar"
             android:label="@string/date_comp_lunar_name"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter>
