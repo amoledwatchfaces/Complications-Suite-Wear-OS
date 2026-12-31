@@ -33,7 +33,7 @@ data class LunarDateInfo(
 )
 
 data class LunarComplicationText(
-    val shortTitle: String,
+    val shortTitle: String?,
     val shortText: String,
     val longTitle: String,
     val longText: String
@@ -155,24 +155,20 @@ object LunarCalendarHelper {
         info: LunarDateInfo,
         script: LunarScript = LunarScript.TRADITIONAL
     ): LunarComplicationText {
-        val longTitle = when (script) {
-            LunarScript.TRADITIONAL -> "農曆"
-            LunarScript.SIMPLIFIED -> "农历"
-        }
+        val longTitle = "${info.ganZhiYear}年"
 
         val highlight = info.festival ?: info.solarTerm
-        val shortTitle: String
+        val shortTitle: String?
         val shortText: String
         if (highlight != null) {
-            shortTitle = info.monthDayText
+            shortTitle = null
             shortText = highlight
         } else {
             shortTitle = info.monthText
             shortText = info.dayText
         }
 
-        val longParts = buildList {
-            add(info.monthDayText)
+        val eventParts = buildList {
             if (info.festival != null) {
                 add(info.festival)
             }
@@ -180,12 +176,17 @@ object LunarCalendarHelper {
                 add(info.solarTerm)
             }
         }
+        val longText = if (eventParts.isNotEmpty()) {
+            eventParts.joinToString(" · ")
+        } else {
+            info.monthDayText
+        }
 
         return LunarComplicationText(
             shortTitle = shortTitle,
             shortText = shortText,
             longTitle = longTitle,
-            longText = longParts.joinToString(" · ")
+            longText = longText
         )
     }
 

@@ -15,7 +15,6 @@ import androidx.wear.watchface.complications.datasource.SuspendingComplicationDa
 import com.weartools.weekdayutccomp.R
 import com.weartools.weekdayutccomp.activity.LunarCalendarActivity
 import com.weartools.weekdayutccomp.utils.LunarCalendarHelper
-import com.weartools.weekdayutccomp.utils.LunarScript
 import java.time.LocalDate
 
 class LunarDateComplicationService : SuspendingComplicationDataSourceService() {
@@ -33,13 +32,10 @@ class LunarDateComplicationService : SuspendingComplicationDataSourceService() {
     }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? {
-        val script = LunarCalendarHelper.resolveScript(resources.configuration.locales[0])
-        val longTitle = if (script == LunarScript.SIMPLIFIED) "农历" else "農曆"
-
         return when (type) {
             ComplicationType.SHORT_TEXT -> {
                 ShortTextComplicationData.Builder(
-                    text = PlainComplicationText.Builder(text = "十六").build(),
+                    text = PlainComplicationText.Builder(text = "十七").build(),
                     contentDescription = ComplicationText.EMPTY
                 )
                     .setTitle(PlainComplicationText.Builder(text = "十一月").build())
@@ -48,10 +44,10 @@ class LunarDateComplicationService : SuspendingComplicationDataSourceService() {
 
             ComplicationType.LONG_TEXT -> {
                 LongTextComplicationData.Builder(
-                    text = PlainComplicationText.Builder(text = "五月初五 · 端午").build(),
+                    text = PlainComplicationText.Builder(text = "十一月十七").build(),
                     contentDescription = ComplicationText.EMPTY
                 )
-                    .setTitle(PlainComplicationText.Builder(text = longTitle).build())
+                    .setTitle(PlainComplicationText.Builder(text = "丙午年").build())
                     .build()
             }
 
@@ -73,7 +69,11 @@ class LunarDateComplicationService : SuspendingComplicationDataSourceService() {
                     text = PlainComplicationText.Builder(text = formatted.shortText).build(),
                     contentDescription = contentDescription
                 )
-                    .setTitle(PlainComplicationText.Builder(text = formatted.shortTitle).build())
+                    .apply {
+                        formatted.shortTitle?.let { title ->
+                            setTitle(PlainComplicationText.Builder(text = title).build())
+                        }
+                    }
                     .setTapAction(openScreen())
                     .build()
             }

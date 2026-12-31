@@ -29,7 +29,7 @@ class LunarCalendarHelperTest {
         val text = LunarCalendarHelper.formatComplicationText(info, LunarScript.TRADITIONAL)
         assertEquals("十一月", text.shortTitle)
         assertEquals("十七", text.shortText)
-        assertEquals("農曆", text.longTitle)
+        assertEquals("丙午年", text.longTitle)
         assertEquals("十一月十七", text.longText)
     }
 
@@ -40,11 +40,21 @@ class LunarCalendarHelperTest {
         assertEquals("蛇", liChun.zodiac)
         assertEquals("立春", liChun.solarTerm)
         assertNull(liChun.festival)
+        val liChunText = LunarCalendarHelper.formatComplicationText(liChun, LunarScript.TRADITIONAL)
+        assertNull(liChunText.shortTitle)
+        assertEquals("立春", liChunText.shortText)
+        assertEquals("乙巳年", liChunText.longTitle)
+        assertEquals("立春", liChunText.longText)
 
         val newYear = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2026, 2, 17), LunarScript.TRADITIONAL)
         assertEquals("丙午", newYear.ganZhiYear)
         assertEquals("馬", newYear.zodiac)
         assertEquals("春節", newYear.festival)
+        val newYearText = LunarCalendarHelper.formatComplicationText(newYear, LunarScript.TRADITIONAL)
+        assertNull(newYearText.shortTitle)
+        assertEquals("春節", newYearText.shortText)
+        assertEquals("丙午年", newYearText.longTitle)
+        assertEquals("春節", newYearText.longText)
     }
 
     @Test
@@ -67,16 +77,21 @@ class LunarCalendarHelperTest {
         assertEquals("閏六月", leapFirst.monthText)
         assertEquals("初一", leapFirst.dayText)
         assertNull(leapFirst.festival)
+        val leapFirstText = LunarCalendarHelper.formatComplicationText(leapFirst, LunarScript.TRADITIONAL)
+        assertEquals("閏六月", leapFirstText.shortTitle)
+        assertEquals("初一", leapFirstText.shortText)
+        assertEquals("乙巳年", leapFirstText.longTitle)
+        assertEquals("閏六月初一", leapFirstText.longText)
 
         val leapWithTerm = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2025, 8, 7), LunarScript.TRADITIONAL)
         assertTrue(leapWithTerm.isLeapMonth)
         assertEquals("立秋", leapWithTerm.solarTerm)
         assertNull(leapWithTerm.festival)
         val termText = LunarCalendarHelper.formatComplicationText(leapWithTerm, LunarScript.TRADITIONAL)
-        assertEquals("閏六月十四", termText.shortTitle)
+        assertNull(termText.shortTitle)
         assertEquals("立秋", termText.shortText)
-        assertEquals("農曆", termText.longTitle)
-        assertEquals("閏六月十四 · 立秋", termText.longText)
+        assertEquals("乙巳年", termText.longTitle)
+        assertEquals("立秋", termText.longText)
 
         val leapMid = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2025, 8, 8), LunarScript.TRADITIONAL)
         assertTrue(leapMid.isLeapMonth)
@@ -91,10 +106,10 @@ class LunarCalendarHelperTest {
         assertEquals("雨水", info.solarTerm)
 
         val text = LunarCalendarHelper.formatComplicationText(info, LunarScript.TRADITIONAL)
-        assertEquals("正月初一", text.shortTitle)
+        assertNull(text.shortTitle)
         assertEquals("春節", text.shortText)
-        assertEquals("農曆", text.longTitle)
-        assertEquals("正月初一 · 春節 · 雨水", text.longText)
+        assertEquals("乙未年", text.longTitle)
+        assertEquals("春節 · 雨水", text.longText)
     }
 
     @Test
@@ -102,18 +117,20 @@ class LunarCalendarHelperTest {
         val qingMing = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2026, 4, 5), LunarScript.TRADITIONAL)
         assertEquals("清明", qingMing.solarTerm)
         assertNull(qingMing.festival)
-        assertEquals(
-            "二月十八 · 清明",
-            LunarCalendarHelper.formatComplicationText(qingMing, LunarScript.TRADITIONAL).longText
-        )
+        val qingMingText = LunarCalendarHelper.formatComplicationText(qingMing, LunarScript.TRADITIONAL)
+        assertNull(qingMingText.shortTitle)
+        assertEquals("清明", qingMingText.shortText)
+        assertEquals("丙午年", qingMingText.longTitle)
+        assertEquals("清明", qingMingText.longText)
 
         val dongZhi = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2026, 12, 22), LunarScript.TRADITIONAL)
         assertEquals("冬至", dongZhi.solarTerm)
         assertNull(dongZhi.festival)
-        assertEquals(
-            "十一月十四 · 冬至",
-            LunarCalendarHelper.formatComplicationText(dongZhi, LunarScript.TRADITIONAL).longText
-        )
+        val dongZhiText = LunarCalendarHelper.formatComplicationText(dongZhi, LunarScript.TRADITIONAL)
+        assertNull(dongZhiText.shortTitle)
+        assertEquals("冬至", dongZhiText.shortText)
+        assertEquals("丙午年", dongZhiText.longTitle)
+        assertEquals("冬至", dongZhiText.longText)
     }
 
     @Test
@@ -168,7 +185,11 @@ class LunarCalendarHelperTest {
         val cny = LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2026, 2, 17), LunarScript.SIMPLIFIED)
         assertEquals("春节", cny.festival)
         assertEquals("马", cny.zodiac)
-        assertEquals("农历", LunarCalendarHelper.formatComplicationText(cny, LunarScript.SIMPLIFIED).longTitle)
+        val cnyText = LunarCalendarHelper.formatComplicationText(cny, LunarScript.SIMPLIFIED)
+        assertNull(cnyText.shortTitle)
+        assertEquals("春节", cnyText.shortText)
+        assertEquals("丙午年", cnyText.longTitle)
+        assertEquals("春节", cnyText.longText)
 
         assertEquals("重阳", LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2026, 10, 18), LunarScript.SIMPLIFIED).festival)
         assertEquals("腊八", LunarCalendarHelper.getLunarDateInfo(LocalDate.of(2027, 1, 15), LunarScript.SIMPLIFIED).festival)
